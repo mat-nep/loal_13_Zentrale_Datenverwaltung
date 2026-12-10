@@ -1,8 +1,7 @@
 package org.example;
 
-import org.example.io.Files_IO_KA;
+import org.example.io.File_IO;
 import org.example.media.Media;
-import org.w3c.dom.stylesheets.MediaList;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -17,7 +16,7 @@ public class DataManager {
     private static DataManager instance;
                                                                     // todo only for main methods del
     private DataManager(Path path) throws IOException {
-        mediaList = Files_IO_KA.readData(path);
+        mediaList = File_IO.readData(path);
     }   // only for main
     private DataManager() {}
 

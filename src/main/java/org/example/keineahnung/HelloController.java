@@ -10,7 +10,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.DataManager;
-import org.example.io.Files_IO_KA;
+import org.example.io.File_IO;
 import org.example.media.Book;
 import org.example.media.Game;
 import org.example.media.Media;
@@ -44,6 +44,14 @@ public class HelloController
     private TableColumn<Media, Double> colRating; // oder String, je nach Datentyp
     @FXML
     private TableColumn<Media, String> colExtra;
+    @FXML
+    private TextField txtTitle;
+    @FXML
+    private TextField txtGenre;
+    @FXML
+    private TextField txtYear;
+    @FXML
+    private TextField txtRating;
 
     // Das ist die Liste, die direkt mit der Tabelle verknüpft wird
     private final ObservableList<Media> mediaData = FXCollections.observableArrayList();
@@ -116,12 +124,12 @@ public class HelloController
 
     public void save(ActionEvent actionEvent) throws IOException
     {
-        Files_IO_KA.writeData(path, dataManager.getMediaList(), false);
+        File_IO.writeData(path, dataManager.getMediaList(), false);
     }
 
     public void load(ActionEvent actionEvent) throws IOException
     {
-        dataManager.addList(Files_IO_KA.readData(path));
+        dataManager.addList(File_IO.readData(path));
         aktualisiereTabelle();
     }
 
@@ -139,5 +147,9 @@ public class HelloController
     {
         filter = "";
         aktualisiereTabelle();
+    }
+
+    public void edit(ActionEvent actionEvent){
+         tableMedia.getSelectionModel().getSelectedItem();
     }
 }

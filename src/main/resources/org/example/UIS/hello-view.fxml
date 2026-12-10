@@ -37,7 +37,7 @@
 
     <HBox alignment="CENTER" spacing="10">
         <Button text="Hinzufügen" />
-        <Button text="Bearbeiten" />
+        <Button onAction="#edit" text="Bearbeiten" />
         <Button text="Löschen" />
     </HBox>
 

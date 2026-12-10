@@ -12,13 +12,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class Files_IO_KA
+public class File_IO
 {
-
-    public static Path savedPath;
-
     public static List<Media> readData(Path path) throws IOException {
-        List<Media> media = new ArrayList<Media>();
+        List<Media> media = new ArrayList<>();
         String line;
         FileReader fr = new FileReader(path.toString());
         BufferedReader br = new BufferedReader(fr);
@@ -82,8 +79,5 @@ public class Files_IO_KA
 
         System.out.print("save in was completed\n\n");
     }
-
-   //  public static void deleteData(int id){ was das NICO??
-
 
 }
